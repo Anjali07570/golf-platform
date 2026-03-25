@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GolfCharity — Play. Give. Win.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>" />
+</head>
+<body id="page-home">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">⛳ Golf<span>Charity</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <!-- Decorative floating circle -->
+    <div class="golf-ball-deco"></div>
+
+    <div class="hero-eyebrow">⛳ Monthly Golf Charity Tournament</div>
+
+    <h1>Play Golf.<br><em>Change Lives.</em></h1>
+
+    <p class="hero-sub">
+      Join our subscription platform, track your scores, compete with other golfers,
+      and raise funds for charity every month.
+    </p>
+
+    <div class="hero-actions">
+      <!-- Main CTA: opens subscribe modal -->
+      <button class="btn btn-primary" id="subscribe-btn">
+        ⛳ Subscribe Now
+      </button>
+      <!-- Secondary CTA: go to dashboard -->
+      <a href="dashboard.html" class="btn btn-secondary">
+        View Dashboard →
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== STATS ROW ===== -->
+  <div style="max-width:680px;margin:0 auto 80px;padding:0 24px">
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number" data-count="1240">0</div>
+        <div class="stat-label">Active Golfers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="48">0</div>
+        <div class="stat-label">Tournaments</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="320000">0</div>
+        <div class="stat-label">₹ Raised</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Why Join <em style="color:var(--green-main)">GolfCharity</em>?</h2>
+      <p>A platform built to bring golfers together for a good cause</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Track Your Scores</h3>
+        <p>Easily log your golf scores after every round and monitor your progress over time with our simple dashboard.</p>
+      </div>
+      <!-- Feature 2 -->
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Monthly Tournaments</h3>
+        <p>Every month, a winner is selected from all participants. Top scorers earn recognition and special rewards.</p>
+      </div>
+      <!-- Feature 3 -->
+      <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Give to Charity</h3>
+        <p>A portion of every subscription goes directly to verified charitable organisations across India.</p>
+      </div>
+      <!-- Feature 4 -->
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Community</h3>
+        <p>Connect with hundreds of golfers who share your passion and your values. Golf is better together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUBSCRIPTION TIERS ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <h2>Choose Your Plan</h2>
+      <p>Flexible subscriptions for every golfer</p>
+    </div>
+
+    <div class="tiers-grid">
+
+      <!-- Basic Tier -->
+      <div class="tier-card">
+        <div class="tier-name">Basic</div>
+        <div class="tier-price">₹299 <span>/ month</span></div>
+        <div class="tier-desc">Perfect for casual golfers</div>
+        <ul class="tier-features">
+          <li>Score tracking (up to 10 rounds)</li>
+          <li>Monthly tournament entry</li>
+          <li>Community access</li>
+          <li>₹50 donated to charity</li>
+        </ul>
+        <button class="btn btn-secondary" onclick="document.getElementById('subscribe-btn').click();document.getElementById('sub-plan').value='Basic';" style="width:100%;justify-content:center">
+          Get Started
+        </button>
+      </div>
+
+      <!-- Pro Tier (Popular) -->
+      <div class="tier-card featured">
+        <div class="tier-name">Pro</div>
+        <div class="tier-price">₹599 <span>/ month</span></div>
+        <div class="tier-desc">Best for regular players</div>
+        <ul class="tier-features">
+          <li>Unlimited score tracking</li>
+          <li>Priority tournament entry</li>
+          <li>Performance analytics</li>
+          <li>₹150 donated to charity</li>
+          <li>Leaderboard visibility</li>
+        </ul>
+        <button class="btn btn-primary" onclick="document.getElementById('subscribe-btn').click();document.getElementById('sub-plan').value='Pro';" style="width:100%;justify-content:center">
+          Subscribe Now
+        </button>
+      </div>
+
+      <!-- Elite Tier -->
+      <div class="tier-card">
+        <div class="tier-name">Elite</div>
+        <div class="tier-price">₹999 <span>/ month</span></div>
+        <div class="tier-desc">For serious competitors</div>
+        <ul class="tier-features">
+          <li>Everything in Pro</li>
+          <li>Exclusive elite tournaments</li>
+          <li>Dedicated scorecard PDF</li>
+          <li>₹300 donated to charity</li>
+          <li>Early access to new features</li>
+        </ul>
+        <button class="btn btn-gold" onclick="document.getElementById('subscribe-btn').click();document.getElementById('sub-plan').value='Elite';" style="width:100%;justify-content:center">
+          Go Elite
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>⛳ GolfCharity Platform &nbsp;·&nbsp; &nbsp;·&nbsp; Built with HTML, CSS & JavaScript</p>
+  </footer>
+
+  <!-- ===== SUBSCRIBE MODAL ===== -->
+  <div class="modal-overlay" id="subscribe-modal">
+    <div class="modal-box">
+      <h2>Join GolfCharity</h2>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin:8px 0 28px">
+        Fill in your details to subscribe and start tracking your scores.
+      </p>
+
+      <form id="sub-form">
+        <!-- Name field -->
+        <div class="form-group">
+          <label for="sub-name">Your Name</label>
+          <input type="text" id="sub-name" placeholder="e.g. Arjun Sharma" required />
+        </div>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <label for="sub-email">Email Address</label>
+          <input type="email" id="sub-email" placeholder="you@email.com" required />
+        </div>
+
+        <!-- Plan selector -->
+        <div class="form-group">
+          <label for="sub-plan">Subscription Plan</label>
+          <select id="sub-plan">
+            <option value="Basic">Basic — ₹299/month</option>
+            <option value="Pro" selected>Pro — ₹599/month</option>
+            <option value="Elite">Elite — ₹999/month</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px">
+          <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">
+            Subscribe ⛳
+          </button>
+          <button type="button" id="close-modal" class="btn btn-secondary">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
