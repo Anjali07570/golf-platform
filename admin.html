@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — GolfCharity</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>" />
+</head>
+<body id="page-admin">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">⛳ Golf<span>Charity</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="admin.html" class="active">Admin</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== ADMIN LAYOUT ===== -->
+  <div class="admin-layout">
+
+    <!-- Page header -->
+    <div class="admin-header">
+      <div>
+        <h1 style="font-size:2rem;margin-bottom:4px">🛠️ Admin Panel</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem">Manage users, review scores, and pick monthly winners</p>
+      </div>
+
+      <!-- Pick Winner button — main admin action -->
+      <button class="btn btn-gold" id="pick-winner-btn" style="animation:pulse-green 2s infinite">
+        🏆 Pick Monthly Winner
+      </button>
+    </div>
+
+    <!-- ===== ADMIN STAT CARDS ===== -->
+    <div class="admin-stats">
+
+      <div class="admin-stat">
+        <div class="icon-box icon-green">👥</div>
+        <div class="stat-info">
+          <div class="val" id="admin-stat-users">6</div>
+          <div class="lbl">Total Users</div>
+        </div>
+      </div>
+
+      <div class="admin-stat">
+        <div class="icon-box icon-gold">📊</div>
+        <div class="stat-info">
+          <div class="val" id="admin-stat-scores">6</div>
+          <div class="lbl">Total Scores</div>
+        </div>
+      </div>
+
+      <div class="admin-stat">
+        <div class="icon-box icon-blue">⭐</div>
+        <div class="stat-info">
+          <div class="val" id="admin-stat-best">66</div>
+          <div class="lbl">Best Score</div>
+        </div>
+      </div>
+
+      <div class="admin-stat">
+        <div class="icon-box icon-red">❤️</div>
+        <div class="stat-info">
+          <div class="val">₹12,450</div>
+          <div class="lbl">Charity Raised</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-users">👥 Users</button>
+      <button class="tab-btn" data-tab="tab-scores">📊 All Scores</button>
+      <button class="tab-btn" data-tab="tab-settings">⚙️ Settings</button>
+    </div>
+
+    <!-- ===== TAB: USERS ===== -->
+    <div id="tab-users" class="tab-content active">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h3 style="font-size:1.15rem">Registered Users</h3>
+          <span class="badge badge-green">6 Active</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Joined</th>
+                <th>Scores</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <!-- Rows are filled by script.js renderUsersTable() -->
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: ALL SCORES ===== -->
+    <div id="tab-scores" class="tab-content">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h3 style="font-size:1.15rem">All Submitted Scores</h3>
+          <button class="btn btn-secondary" style="padding:8px 16px;font-size:0.8rem" onclick="location.reload()">
+            🔄 Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Score</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <!-- Rows are filled by script.js renderScoresTable() -->
+            <tbody id="scores-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: SETTINGS ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="card" style="max-width:520px">
+        <h3 style="font-size:1.15rem;margin-bottom:20px">⚙️ Platform Settings</h3>
+
+        <!-- Tournament month setting -->
+        <div class="form-group">
+          <label>Tournament Month</label>
+          <select>
+            <option>March 2025</option>
+            <option>April 2025</option>
+            <option>May 2025</option>
+          </select>
+        </div>
+
+        <!-- Charity percentage -->
+        <div class="form-group">
+          <label>Charity Donation %</label>
+          <input type="number" value="30" min="10" max="100" />
+        </div>
+
+        <!-- Max scores per user -->
+        <div class="form-group">
+          <label>Max Scores per User (Basic plan)</label>
+          <input type="number" value="10" min="1" />
+        </div>
+
+        <button class="btn btn-primary" onclick="showToast('Settings saved!')" style="margin-top:8px">
+          💾 Save Settings
+        </button>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:28px 0" />
+
+        <!-- Danger zone -->
+        <h4 style="font-size:0.9rem;margin-bottom:14px;color:#e74c3c">⚠️ Danger Zone</h4>
+        <button class="btn btn-danger" onclick="resetAllData()">
+          🗑️ Reset All Scores (Demo)
+        </button>
+      </div>
+    </div>
+
+  </div><!-- end admin-layout -->
+
+  <!-- ===== WINNER MODAL ===== -->
+  <div class="modal-overlay" id="winner-modal">
+    <div class="modal-box">
+      <div class="winner-trophy">🏆</div>
+      <div class="confetti-row">🎉 🎊 🎉 🎊 🎉</div>
+      <h2>Monthly Winner!</h2>
+      <p style="color:var(--text-muted);font-size:0.85rem">Congratulations to this month's GolfCharity winner</p>
+
+      <!-- Winner name and score — filled by script.js -->
+      <div class="winner-name" id="winner-name-display">—</div>
+      <div class="winner-score" id="winner-score-display">Score: —</div>
+
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:24px">
+        An email notification has been sent to the winner with their prize details.
+      </p>
+
+      <button class="btn btn-gold" id="close-winner-modal" style="width:100%;justify-content:center">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /** Reset demo data from localStorage */
+    function resetAllData() {
+      if (confirm('Reset all scores from localStorage? (Dummy data will remain)')) {
+        localStorage.removeItem('gcsp_scores');
+        showToast('All user scores cleared.');
+        setTimeout(() => location.reload(), 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>

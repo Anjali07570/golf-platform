@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — GolfCharity</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>" />
+</head>
+<body id="page-dashboard">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">⛳ Golf<span>Charity</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== DASHBOARD LAYOUT ===== -->
+  <div class="dash-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <span class="sidebar-label">Menu</span>
+
+      <button class="sidebar-item active">
+        <span class="icon">📊</span> My Scores
+      </button>
+      <button class="sidebar-item" onclick="window.location.href='index.html'">
+        <span class="icon">🏠</span> Home
+      </button>
+      <button class="sidebar-item" onclick="window.location.href='admin.html'">
+        <span class="icon">🛠️</span> Admin Panel
+      </button>
+
+      <span class="sidebar-label">Account</span>
+
+      <button class="sidebar-item" onclick="clearAllScores()">
+        <span class="icon">🗑️</span> Clear Scores
+      </button>
+      <button class="sidebar-item" onclick="window.location.href='index.html'">
+        <span class="icon">🚪</span> Logout
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-main">
+
+      <!-- Greeting card -->
+      <div class="greeting-card">
+        <div class="greeting-text">
+          <h2>Welcome back, <span id="user-name">Golfer</span>! 👋</h2>
+          <p>Track your golf scores and compete in this month's tournament.</p>
+        </div>
+        <div class="greeting-avatar">⛳</div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="summary-bar">
+        <div class="summary-chip">
+          <span class="val" id="stat-total">0</span>
+          <span class="lbl">Rounds Played</span>
+        </div>
+        <div class="summary-chip">
+          <span class="val" id="stat-best">—</span>
+          <span class="lbl">Best Score</span>
+        </div>
+        <div class="summary-chip">
+          <span class="val" id="stat-avg">—</span>
+          <span class="lbl">Avg Score</span>
+        </div>
+        <div class="summary-chip">
+          <span class="val" style="color:var(--gold)">Mar</span>
+          <span class="lbl">Current Month</span>
+        </div>
+      </div>
+
+      <!-- Score entry + list grid -->
+      <div class="dash-grid">
+
+        <!-- Score Entry Card -->
+        <div class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:20px">➕ Add New Score</h3>
+
+          <!-- Score input -->
+          <div class="form-group">
+            <label for="score-input">Golf Score (strokes)</label>
+            <input
+              type="number"
+              id="score-input"
+              placeholder="e.g. 72"
+              min="1"
+              max="200"
+            />
+          </div>
+
+          <!-- Course name input -->
+          <div class="form-group">
+            <label for="course-input">Course Name</label>
+            <input
+              type="text"
+              id="course-input"
+              placeholder="e.g. Royal Golf Club"
+            />
+          </div>
+
+          <!-- Save button -->
+          <button class="btn btn-primary" id="save-score-btn" style="width:100%;justify-content:center;margin-top:8px">
+            💾 Save Score
+          </button>
+
+          <!-- Tip -->
+          <p style="font-size:0.76rem;color:var(--text-muted);margin-top:14px;text-align:center">
+            💡 Lower scores are better in golf!
+          </p>
+
+          <!-- Rating legend -->
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.8px">Score Ratings</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem">
+                <span style="color:var(--text-muted)">Below 70</span>
+                <span class="badge badge-gold">⭐ Elite</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem">
+                <span style="color:var(--text-muted)">70 – 79</span>
+                <span class="badge badge-green">Pro</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem">
+                <span style="color:var(--text-muted)">80 – 89</span>
+                <span class="badge badge-muted">Amateur</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem">
+                <span style="color:var(--text-muted)">90+</span>
+                <span class="badge badge-muted">Beginner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scores List Card -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h3 style="font-size:1.2rem">📋 My Score History</h3>
+            <span class="badge badge-muted" id="score-count-badge">Loading…</span>
+          </div>
+
+          <!-- The list is rendered by script.js -->
+          <ul class="score-list" id="scores-list">
+            <div class="empty-state">
+              <div class="empty-icon">⛳</div>
+              <p>No scores yet. Enter your first golf score!</p>
+            </div>
+          </ul>
+        </div>
+
+      </div><!-- end dash-grid -->
+
+    </main>
+  </div><!-- end dash-layout -->
+
+  <script src="script.js"></script>
+  <script>
+    /**
+     * Extra dashboard init that needs DOM to be ready.
+     * Updates the score count badge in the header.
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      const scores = JSON.parse(localStorage.getItem('gcsp_scores') || '[]');
+      const badge  = document.getElementById('score-count-badge');
+      if (badge) badge.textContent = `${scores.length} ${scores.length === 1 ? 'entry' : 'entries'}`;
+    });
+
+    /** Clears all scores from localStorage after confirmation */
+    function clearAllScores() {
+      if (confirm('Are you sure you want to delete all your scores? This cannot be undone.')) {
+        localStorage.removeItem('gcsp_scores');
+        location.reload();
+      }
+    }
+  </script>
+
+</body>
+</html>
